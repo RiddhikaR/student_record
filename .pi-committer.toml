@@ -1,0 +1,26 @@
+[committer]
+enabled           = true           # off by default; set to true to enable
+trigger_mode      = "manual"       # on_goal | agent_sensible | after_tool | manual
+detailed_body     = true
+min_changes       = 1
+staged_commits    = true
+exclude_patterns  = ["*.log", "node_modules/"]
+
+# When true and trigger_mode is "on_goal", the commit_changes tool will skip
+# when pi-goal has an active goal and defer to the automatic commit-after-audit
+# flow. Defaults to false — commit_changes always proceeds immediately unless
+# you explicitly opt in to deferral.
+# defer_to_goal_audit = false
+
+# Optional: override the model used by the commit-message subagent
+# subagent_model = "openai/gpt-4o-mini"
+
+# Threshold for async (background subprocess) commits. When the number of changed
+# files >= this value, /commit and commit_changes fork the commit pipeline into a
+# detached subprocess so the conversation continues immediately. The widget shows
+# progress and Esc cancels. Default: 10. Set to 0 to disable async (always sync).
+# async_threshold = 10
+
+# Optional: extend conventional commit types / restrict scopes
+# custom_types    = ["api", "wip"]
+# allowed_scopes  = ["api", "cli", "core"]
